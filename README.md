@@ -34,9 +34,25 @@ reports what is present.
 | File | Source |
 |---|---|
 | `pwt1001.xlsx` | Penn World Table 10.01 (Feenstra, Inklaar & Timmer, 2015) |
-| `qog_std_cs.csv` | Quality of Government Standard Dataset, cross-section |
+| `qog_std_cs.csv` | QoG Standard Dataset, cross-section, version Jan26 (`qog_std_cs_jan26.csv`) |
 | `p5v2018.xls` | Polity5 annual time series (Marshall & Gurr, 2020) |
-| `ajr_maketable.dta` | Acemoglu, Johnson & Robinson (2001) replication data |
+| `ajr_maketable.dta` | AJR (2012) *AER* reply data, 64-country base sample (openICPSR 112564; file `dataset used for final AER rebuttal Sept 11 2011.dta`) |
+
+## Sample and variables
+
+- **Sample:** AJR's 64 former colonies; 59 after dropping countries with any missing control
+  (`data/processed/dropped_countries.csv`: Bahamas, Guinea, Hong Kong, Malta, Sudan).
+- **Outcome:** average annual growth of real GDP per capita, 1995–2019 (PWT `rgdpna/pop`), in %.
+- **Treatment:** AJR protection against expropriation risk, 1985–95.
+- **Always included:** log GDP per capita in 1995 (PWT `rgdpe/pop`).
+- **Identification:** selection on observables. No IV: log settler mortality predicts
+  expropriation risk unconditionally but not conditional on 1995 income, so it is not a
+  usable instrument for growth conditional on initial income.
+- **Candidate controls:** 14 continuous controls (geography, colonial history, fractionalization,
+  1985–95 initial conditions) as levels, squares and pairwise interactions, plus 8 region and
+  colonizer indicators: p = 127 > n = 59. The QoG cross-section reports 2022 values, so only its
+  time-invariant or historical variables are used. `control_dictionary.csv` flags which controls
+  are predetermined (52) and which are 1985–95 conditions that institutions may have affected (75).
 
 ## Layout
 
@@ -73,6 +89,6 @@ paper/             main.tex, sections/, references.bib
 | Step | State |
 |---|---|
 | Estimator library + tests | done (ported, tested) |
-| Data merge, controls, Table 1 | stub |
+| Data merge, controls, Table 1 | done |
 | Estimation, sensitivity, Monte Carlo | stub |
 | Paper | skeleton |

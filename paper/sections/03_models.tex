@@ -8,7 +8,10 @@
 %   (ii) post-single-selection \ahat; (iii) post-double-selection \acheck; (iv) DML with
 %   cross-fitting, Lasso and random-forest learners.
 % - Tuning: lambda = 2c sqrt(n) Phi^{-1}(1 - gamma/2p), c = 1.1, gamma = .05; HC3 errors.
-% - IV variant (settler mortality), if adopted.
+% - No IV: log settler mortality predicts risk unconditionally (-0.63, t^2 = 12.9) but not
+%   conditional on 1995 log income (-0.015, SE 0.21). Report this; it motivates the
+%   selection-on-observables design and is a limitation (Section 5).
+% - Sensitivity: with and without lny0 forced in (lny0 is itself an outcome of institutions).
 
 [Draft pending.]
 

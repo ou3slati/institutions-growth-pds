@@ -52,6 +52,29 @@ def test_benchmark_uses_given_controls():
     assert list(benchmark(y, d, X, [2, 7])["selected"]) == [2, 7]
 
 
+PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"
+
+
+def test_analysis_data_invariants():
+    """Checks on the built data; skipped until scripts 02-03 have run."""
+    if not (PROCESSED / "analysis.csv").exists():
+        print("skip test_analysis_data_invariants (run make data first)")
+        return
+    import pandas as pd
+    a = pd.read_csv(PROCESSED / "analysis.csv")
+    d = pd.read_csv(PROCESSED / "control_dictionary.csv")
+    X = a[d.name]
+    assert a.iso3.is_unique and len(a) == 59
+    assert not a[["growth", "risk", "logmort0", "lny0"]].isna().any().any()
+    assert not X.isna().any().any() and (X.std() > 0).all()
+    assert X.shape[1] > len(a)                       # high-dimensional: p > n
+    assert "lny0" not in set(d.name)                 # initial income is forced in, not a candidate
+    base = d.set_index("name").predetermined
+    for name in d.name[d.kind == "interaction"]:     # interaction predetermined iff both parts are
+        u, v = name.split("*")
+        assert base[name] == (base[u] and base[v]), name
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

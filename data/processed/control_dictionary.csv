@@ -1,0 +1,128 @@
+name,label,group,kind,source,predetermined
+latitude,Absolute latitude,geography,level,AJR,True
+malfal94,"Falciparum malaria index, 1994",geography,level,AJR,True
+lnarea,Log land area,geography,level,QoG (WDI),True
+wdi_precip,Average precipitation (mm/yr),geography,level,QoG (WDI),True
+edes1975,"Population of European descent, 1975 (\%)",history,level,AJR,True
+sai_statehiste01,State history index,history,level,QoG (Borcan et al.),True
+al_ethnic2000,Ethnic fractionalization,fractionalization,level,QoG (Alesina et al.),True
+al_religion2000,Religious fractionalization,fractionalization,level,QoG (Alesina et al.),True
+hc0,"Human capital index, 1995",initial,level,PWT,False
+inv_pre,"Investment share of GDP, 1985--94",initial,level,PWT,False
+gov_pre,"Government share of GDP, 1985--94",initial,level,PWT,False
+open_pre,"Trade share of GDP, 1985--94",initial,level,PWT,False
+popgr_pre,"Population growth, 1985--94 (\%)",initial,level,PWT,False
+lnpop0,"Log population, 1995",initial,level,PWT,False
+latitude^2,"Absolute latitude, squared",geography,square,AJR,True
+malfal94^2,"Falciparum malaria index, 1994, squared",geography,square,AJR,True
+lnarea^2,"Log land area, squared",geography,square,QoG (WDI),True
+wdi_precip^2,"Average precipitation (mm/yr), squared",geography,square,QoG (WDI),True
+edes1975^2,"Population of European descent, 1975 (\%), squared",history,square,AJR,True
+sai_statehiste01^2,"State history index, squared",history,square,QoG (Borcan et al.),True
+al_ethnic2000^2,"Ethnic fractionalization, squared",fractionalization,square,QoG (Alesina et al.),True
+al_religion2000^2,"Religious fractionalization, squared",fractionalization,square,QoG (Alesina et al.),True
+hc0^2,"Human capital index, 1995, squared",initial,square,PWT,False
+inv_pre^2,"Investment share of GDP, 1985--94, squared",initial,square,PWT,False
+gov_pre^2,"Government share of GDP, 1985--94, squared",initial,square,PWT,False
+open_pre^2,"Trade share of GDP, 1985--94, squared",initial,square,PWT,False
+popgr_pre^2,"Population growth, 1985--94 (\%), squared",initial,square,PWT,False
+lnpop0^2,"Log population, 1995, squared",initial,square,PWT,False
+latitude*malfal94,"Absolute latitude $\times$ Falciparum malaria index, 1994",geography,interaction,constructed,True
+latitude*lnarea,Absolute latitude $\times$ Log land area,geography,interaction,constructed,True
+latitude*wdi_precip,Absolute latitude $\times$ Average precipitation (mm/yr),geography,interaction,constructed,True
+latitude*edes1975,"Absolute latitude $\times$ Population of European descent, 1975 (\%)",interaction,interaction,constructed,True
+latitude*sai_statehiste01,Absolute latitude $\times$ State history index,interaction,interaction,constructed,True
+latitude*al_ethnic2000,Absolute latitude $\times$ Ethnic fractionalization,interaction,interaction,constructed,True
+latitude*al_religion2000,Absolute latitude $\times$ Religious fractionalization,interaction,interaction,constructed,True
+latitude*hc0,"Absolute latitude $\times$ Human capital index, 1995",interaction,interaction,constructed,False
+latitude*inv_pre,"Absolute latitude $\times$ Investment share of GDP, 1985--94",interaction,interaction,constructed,False
+latitude*gov_pre,"Absolute latitude $\times$ Government share of GDP, 1985--94",interaction,interaction,constructed,False
+latitude*open_pre,"Absolute latitude $\times$ Trade share of GDP, 1985--94",interaction,interaction,constructed,False
+latitude*popgr_pre,"Absolute latitude $\times$ Population growth, 1985--94 (\%)",interaction,interaction,constructed,False
+latitude*lnpop0,"Absolute latitude $\times$ Log population, 1995",interaction,interaction,constructed,False
+malfal94*lnarea,"Falciparum malaria index, 1994 $\times$ Log land area",geography,interaction,constructed,True
+malfal94*wdi_precip,"Falciparum malaria index, 1994 $\times$ Average precipitation (mm/yr)",geography,interaction,constructed,True
+malfal94*edes1975,"Falciparum malaria index, 1994 $\times$ Population of European descent, 1975 (\%)",interaction,interaction,constructed,True
+malfal94*sai_statehiste01,"Falciparum malaria index, 1994 $\times$ State history index",interaction,interaction,constructed,True
+malfal94*al_ethnic2000,"Falciparum malaria index, 1994 $\times$ Ethnic fractionalization",interaction,interaction,constructed,True
+malfal94*al_religion2000,"Falciparum malaria index, 1994 $\times$ Religious fractionalization",interaction,interaction,constructed,True
+malfal94*hc0,"Falciparum malaria index, 1994 $\times$ Human capital index, 1995",interaction,interaction,constructed,False
+malfal94*inv_pre,"Falciparum malaria index, 1994 $\times$ Investment share of GDP, 1985--94",interaction,interaction,constructed,False
+malfal94*gov_pre,"Falciparum malaria index, 1994 $\times$ Government share of GDP, 1985--94",interaction,interaction,constructed,False
+malfal94*open_pre,"Falciparum malaria index, 1994 $\times$ Trade share of GDP, 1985--94",interaction,interaction,constructed,False
+malfal94*popgr_pre,"Falciparum malaria index, 1994 $\times$ Population growth, 1985--94 (\%)",interaction,interaction,constructed,False
+malfal94*lnpop0,"Falciparum malaria index, 1994 $\times$ Log population, 1995",interaction,interaction,constructed,False
+lnarea*wdi_precip,Log land area $\times$ Average precipitation (mm/yr),geography,interaction,constructed,True
+lnarea*edes1975,"Log land area $\times$ Population of European descent, 1975 (\%)",interaction,interaction,constructed,True
+lnarea*sai_statehiste01,Log land area $\times$ State history index,interaction,interaction,constructed,True
+lnarea*al_ethnic2000,Log land area $\times$ Ethnic fractionalization,interaction,interaction,constructed,True
+lnarea*al_religion2000,Log land area $\times$ Religious fractionalization,interaction,interaction,constructed,True
+lnarea*hc0,"Log land area $\times$ Human capital index, 1995",interaction,interaction,constructed,False
+lnarea*inv_pre,"Log land area $\times$ Investment share of GDP, 1985--94",interaction,interaction,constructed,False
+lnarea*gov_pre,"Log land area $\times$ Government share of GDP, 1985--94",interaction,interaction,constructed,False
+lnarea*open_pre,"Log land area $\times$ Trade share of GDP, 1985--94",interaction,interaction,constructed,False
+lnarea*popgr_pre,"Log land area $\times$ Population growth, 1985--94 (\%)",interaction,interaction,constructed,False
+lnarea*lnpop0,"Log land area $\times$ Log population, 1995",interaction,interaction,constructed,False
+wdi_precip*edes1975,"Average precipitation (mm/yr) $\times$ Population of European descent, 1975 (\%)",interaction,interaction,constructed,True
+wdi_precip*sai_statehiste01,Average precipitation (mm/yr) $\times$ State history index,interaction,interaction,constructed,True
+wdi_precip*al_ethnic2000,Average precipitation (mm/yr) $\times$ Ethnic fractionalization,interaction,interaction,constructed,True
+wdi_precip*al_religion2000,Average precipitation (mm/yr) $\times$ Religious fractionalization,interaction,interaction,constructed,True
+wdi_precip*hc0,"Average precipitation (mm/yr) $\times$ Human capital index, 1995",interaction,interaction,constructed,False
+wdi_precip*inv_pre,"Average precipitation (mm/yr) $\times$ Investment share of GDP, 1985--94",interaction,interaction,constructed,False
+wdi_precip*gov_pre,"Average precipitation (mm/yr) $\times$ Government share of GDP, 1985--94",interaction,interaction,constructed,False
+wdi_precip*open_pre,"Average precipitation (mm/yr) $\times$ Trade share of GDP, 1985--94",interaction,interaction,constructed,False
+wdi_precip*popgr_pre,"Average precipitation (mm/yr) $\times$ Population growth, 1985--94 (\%)",interaction,interaction,constructed,False
+wdi_precip*lnpop0,"Average precipitation (mm/yr) $\times$ Log population, 1995",interaction,interaction,constructed,False
+edes1975*sai_statehiste01,"Population of European descent, 1975 (\%) $\times$ State history index",history,interaction,constructed,True
+edes1975*al_ethnic2000,"Population of European descent, 1975 (\%) $\times$ Ethnic fractionalization",interaction,interaction,constructed,True
+edes1975*al_religion2000,"Population of European descent, 1975 (\%) $\times$ Religious fractionalization",interaction,interaction,constructed,True
+edes1975*hc0,"Population of European descent, 1975 (\%) $\times$ Human capital index, 1995",interaction,interaction,constructed,False
+edes1975*inv_pre,"Population of European descent, 1975 (\%) $\times$ Investment share of GDP, 1985--94",interaction,interaction,constructed,False
+edes1975*gov_pre,"Population of European descent, 1975 (\%) $\times$ Government share of GDP, 1985--94",interaction,interaction,constructed,False
+edes1975*open_pre,"Population of European descent, 1975 (\%) $\times$ Trade share of GDP, 1985--94",interaction,interaction,constructed,False
+edes1975*popgr_pre,"Population of European descent, 1975 (\%) $\times$ Population growth, 1985--94 (\%)",interaction,interaction,constructed,False
+edes1975*lnpop0,"Population of European descent, 1975 (\%) $\times$ Log population, 1995",interaction,interaction,constructed,False
+sai_statehiste01*al_ethnic2000,State history index $\times$ Ethnic fractionalization,interaction,interaction,constructed,True
+sai_statehiste01*al_religion2000,State history index $\times$ Religious fractionalization,interaction,interaction,constructed,True
+sai_statehiste01*hc0,"State history index $\times$ Human capital index, 1995",interaction,interaction,constructed,False
+sai_statehiste01*inv_pre,"State history index $\times$ Investment share of GDP, 1985--94",interaction,interaction,constructed,False
+sai_statehiste01*gov_pre,"State history index $\times$ Government share of GDP, 1985--94",interaction,interaction,constructed,False
+sai_statehiste01*open_pre,"State history index $\times$ Trade share of GDP, 1985--94",interaction,interaction,constructed,False
+sai_statehiste01*popgr_pre,"State history index $\times$ Population growth, 1985--94 (\%)",interaction,interaction,constructed,False
+sai_statehiste01*lnpop0,"State history index $\times$ Log population, 1995",interaction,interaction,constructed,False
+al_ethnic2000*al_religion2000,Ethnic fractionalization $\times$ Religious fractionalization,fractionalization,interaction,constructed,True
+al_ethnic2000*hc0,"Ethnic fractionalization $\times$ Human capital index, 1995",interaction,interaction,constructed,False
+al_ethnic2000*inv_pre,"Ethnic fractionalization $\times$ Investment share of GDP, 1985--94",interaction,interaction,constructed,False
+al_ethnic2000*gov_pre,"Ethnic fractionalization $\times$ Government share of GDP, 1985--94",interaction,interaction,constructed,False
+al_ethnic2000*open_pre,"Ethnic fractionalization $\times$ Trade share of GDP, 1985--94",interaction,interaction,constructed,False
+al_ethnic2000*popgr_pre,"Ethnic fractionalization $\times$ Population growth, 1985--94 (\%)",interaction,interaction,constructed,False
+al_ethnic2000*lnpop0,"Ethnic fractionalization $\times$ Log population, 1995",interaction,interaction,constructed,False
+al_religion2000*hc0,"Religious fractionalization $\times$ Human capital index, 1995",interaction,interaction,constructed,False
+al_religion2000*inv_pre,"Religious fractionalization $\times$ Investment share of GDP, 1985--94",interaction,interaction,constructed,False
+al_religion2000*gov_pre,"Religious fractionalization $\times$ Government share of GDP, 1985--94",interaction,interaction,constructed,False
+al_religion2000*open_pre,"Religious fractionalization $\times$ Trade share of GDP, 1985--94",interaction,interaction,constructed,False
+al_religion2000*popgr_pre,"Religious fractionalization $\times$ Population growth, 1985--94 (\%)",interaction,interaction,constructed,False
+al_religion2000*lnpop0,"Religious fractionalization $\times$ Log population, 1995",interaction,interaction,constructed,False
+hc0*inv_pre,"Human capital index, 1995 $\times$ Investment share of GDP, 1985--94",initial,interaction,constructed,False
+hc0*gov_pre,"Human capital index, 1995 $\times$ Government share of GDP, 1985--94",initial,interaction,constructed,False
+hc0*open_pre,"Human capital index, 1995 $\times$ Trade share of GDP, 1985--94",initial,interaction,constructed,False
+hc0*popgr_pre,"Human capital index, 1995 $\times$ Population growth, 1985--94 (\%)",initial,interaction,constructed,False
+hc0*lnpop0,"Human capital index, 1995 $\times$ Log population, 1995",initial,interaction,constructed,False
+inv_pre*gov_pre,"Investment share of GDP, 1985--94 $\times$ Government share of GDP, 1985--94",initial,interaction,constructed,False
+inv_pre*open_pre,"Investment share of GDP, 1985--94 $\times$ Trade share of GDP, 1985--94",initial,interaction,constructed,False
+inv_pre*popgr_pre,"Investment share of GDP, 1985--94 $\times$ Population growth, 1985--94 (\%)",initial,interaction,constructed,False
+inv_pre*lnpop0,"Investment share of GDP, 1985--94 $\times$ Log population, 1995",initial,interaction,constructed,False
+gov_pre*open_pre,"Government share of GDP, 1985--94 $\times$ Trade share of GDP, 1985--94",initial,interaction,constructed,False
+gov_pre*popgr_pre,"Government share of GDP, 1985--94 $\times$ Population growth, 1985--94 (\%)",initial,interaction,constructed,False
+gov_pre*lnpop0,"Government share of GDP, 1985--94 $\times$ Log population, 1995",initial,interaction,constructed,False
+open_pre*popgr_pre,"Trade share of GDP, 1985--94 $\times$ Population growth, 1985--94 (\%)",initial,interaction,constructed,False
+open_pre*lnpop0,"Trade share of GDP, 1985--94 $\times$ Log population, 1995",initial,interaction,constructed,False
+popgr_pre*lnpop0,"Population growth, 1985--94 (\%) $\times$ Log population, 1995",initial,interaction,constructed,False
+latam,Region: Latin America,region,dummy,QoG (Hadenius-Teorell),True
+mena,Region: N. Africa and Middle East,region,dummy,QoG (Hadenius-Teorell),True
+ssa,Region: Sub-Saharan Africa,region,dummy,QoG (Hadenius-Teorell),True
+asia,Region: South and South-East Asia,region,dummy,QoG (Hadenius-Teorell),True
+caribbean,Region: Caribbean,region,dummy,QoG (Hadenius-Teorell),True
+british,Colonizer: British,colonizer,dummy,QoG (Hadenius-Teorell),True
+french,Colonizer: French,colonizer,dummy,QoG (Hadenius-Teorell),True
+spanish,Colonizer: Spanish,colonizer,dummy,QoG (Hadenius-Teorell),True
