@@ -1,0 +1,18 @@
+\section{Models}\label{sec:models}
+
+% Drafted in Phase 3. Plan:
+% - Partially linear model, eqs. (1)-(2) below; approximate sparsity; growth condition.
+% - Identifying assumption: selection on observables. State its weakness for institutions here,
+%   not only in Section 5.
+% - Estimators, least to most defensible: (i) benchmark OLS with a hand-picked control set;
+%   (ii) post-single-selection \ahat; (iii) post-double-selection \acheck; (iv) DML with
+%   cross-fitting, Lasso and random-forest learners.
+% - Tuning: lambda = 2c sqrt(n) Phi^{-1}(1 - gamma/2p), c = 1.1, gamma = .05; HC3 errors.
+% - IV variant (settler mortality), if adopted.
+
+[Draft pending.]
+
+\begin{align}
+y_i &= d_i\alpha_0 + x_i'\beta_{g0} + r_{gi} + \zeta_i, \label{eq:outcome}\\
+d_i &= x_i'\beta_{m0} + r_{mi} + v_i. \label{eq:treatment}
+\end{align}

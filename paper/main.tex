@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,threeparttable}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\onehalfspacing
+
+% Notation: fixed here, used verbatim in every section.
+\newcommand{\ahat}{\hat\alpha}      % post-single-selection (naive) estimator
+\newcommand{\acheck}{\check\alpha}  % post-double-selection estimator
+\newcommand{\Ione}{\hat I_1}        % controls selected in the treatment equation
+\newcommand{\Itwo}{\hat I_2}        % controls selected in the outcome equation
+
+% Tables are written by scripts/ into output/tables/; a placeholder shows until they exist.
+\newcommand{\inputtable}[1]{\IfFileExists{../output/tables/#1}{\input{../output/tables/#1}}{\fbox{\texttt{\detokenize{#1}} not yet generated}}}
+
+\title{Institutions and Development after Selection among High-Dimensional Controls\thanks{Code and data: \url{https://github.com/ou3slati/institutions-growth-pds}.}}
+\author{Amine Oueslati}
+\date{STAT 5200 Final Project, Fall 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent [Written last, after results. Three sentences: question, method, finding.]
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_data}
+\input{sections/03_models}
+\input{sections/04_results}
+\input{sections/05_conclusion}
+
+\nocite{*} % remove once every reference is cited in the text
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
