@@ -1,6 +1,4 @@
-"""Sensitivity of the post-double-selection estimate (Table 4). All rows use candidate set B
-(p = 127) unless stated. Each row changes one choice relative to the baseline.
-"""
+"""Sensitivity (Table 4): post-double-selection on candidate set B, one change per row."""
 
 import sys
 from pathlib import Path
@@ -36,19 +34,18 @@ r = benchmark(a.growth, a.risk, np.empty((len(a), 0)), [])
 rows += [("Initial income not included, no other controls", r["alpha"], r["se"], 0, len(a))]
 rows += [("Excluding Mali", *pds(a[a.iso3 != "MLI"].reset_index(drop=True)))]
 rows += [("Excluding Venezuela", *pds(a[a.iso3 != "VEN"].reset_index(drop=True)))]
-pol = a.dropna(subset=["polity2_pre"]).reset_index(drop=True)
-rows += [("Treatment: Polity2, 1985--94 (per 10 points)",
-          *(lambda t: (10 * t[0], 10 * t[1], t[2], t[3]))(pds(pol, d="polity2_pre")))]
+alpha, se, k, n_pol = pds(a.dropna(subset=["polity2_pre"]).reset_index(drop=True), d="polity2_pre")
+rows += [("Treatment: Polity2, 1985--94 (per 10 points)", 10 * alpha, 10 * se, k, n_pol)]
 
-# DML robustness: forest tuning, learner seeds.
+# DML: forest tuning and split seeds.
 Xw = np.column_stack([a.lny0, a[raw]])
 for label, learner, X in (
         (r"DML, random forest, 1/3 of features per split", forest_learner(SEED, max_features=1 / 3), Xw),
         ("DML, random forest, leaf size 1", forest_learner(SEED, min_samples_leaf=1), Xw)):
     r = dml_plr(a.growth, a.risk, X, learner, repeats=20, seed=SEED)
     rows.append((label, r["alpha"], r["se"], np.nan, len(a)))
-r = dml_plr(a.growth, a.risk, np.column_stack([a.lny0, a[names]]), lasso_learner(), repeats=50,
-            seed=SEED + 1000)
+r = dml_plr(a.growth, a.risk, np.column_stack([a.lny0, a[names]]),
+            lasso_learner(LASSO_C, LASSO_GAMMA), repeats=50, seed=SEED + 1000)
 rows.append(("DML, Lasso, different split seeds", r["alpha"], r["se"], np.nan, len(a)))
 spread = (r["draws"].min(), r["draws"].max())
 

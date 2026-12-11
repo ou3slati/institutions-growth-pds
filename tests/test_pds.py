@@ -38,11 +38,11 @@ def test_double_beats_single_with_hidden_confounder():
     assert abs(np.mean(err_d)) < 0.05 < abs(np.mean(err_s))
 
 
-def test_cross_country_scale():
-    """n and p of the planned application (about 90 countries, 40 controls)."""
-    X = rng.standard_normal((90, 40))
-    d = X[:, 0] + rng.standard_normal(90)
-    y = 0.5 * d + X[:, 0] + rng.standard_normal(90)
+def test_application_scale():
+    """n and p of the application: 59 countries, 127 candidate controls."""
+    X = rng.standard_normal((59, 127))
+    d = X[:, 0] + rng.standard_normal(59)
+    y = 0.5 * d + X[:, 0] + rng.standard_normal(59)
     out = double_selection(y, d, X)
     assert 0 in out["selected"] and abs(out["alpha"] - 0.5) < 0.4
 
@@ -82,10 +82,9 @@ PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"
 
 
 def test_analysis_data_invariants():
-    """Checks on the built data; skipped until scripts 02-03 have run."""
+    """Checks on the built data; skipped until `make data` has run."""
     if not (PROCESSED / "analysis.csv").exists():
-        print("skip test_analysis_data_invariants (run make data first)")
-        return
+        return "skipped (run make data first)"
     import pandas as pd
     a = pd.read_csv(PROCESSED / "analysis.csv")
     d = pd.read_csv(PROCESSED / "control_dictionary.csv")
@@ -94,7 +93,7 @@ def test_analysis_data_invariants():
     assert not a[["growth", "risk", "logmort0", "lny0"]].isna().any().any()
     assert not X.isna().any().any() and (X.std() > 0).all()
     assert X.shape[1] > len(a)                       # high-dimensional: p > n
-    assert "lny0" not in set(d.name)                 # initial income is forced in, not a candidate
+    assert "lny0" not in set(d.name)                 # always included, not a candidate
     base = d.set_index("name").predetermined
     for name in d.name[d.kind == "interaction"]:     # interaction predetermined iff both parts are
         u, v = name.split("*")
@@ -104,5 +103,4 @@ def test_analysis_data_invariants():
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
-            f()
-            print("ok", name)
+            print(name, f() or "ok")

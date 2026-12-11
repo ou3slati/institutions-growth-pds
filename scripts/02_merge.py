@@ -1,11 +1,10 @@
 """Merge AJR, PWT, QoG and Polity5 for the 64-country AJR base sample. One row per country.
 
-Outcome:   g = 100 * [ln(y_2019) - ln(y_1995)] / 24, y = real GDP per capita (PWT rgdpna/pop),
-           i.e. average annual growth in percent.
-Treatment: AJR average protection against expropriation risk, 1985-95 (`risk`).
-Instrument: AJR log settler mortality (`logmort0`), plus Albouy-style alternatives for robustness.
-Controls:  only variables fixed before 1995 or time-invariant. The QoG cross-section reports 2022
-           values, so only its historical/time-invariant variables are used.
+Outcome:    average annual growth of real GDP per capita (PWT rgdpna/pop), 1995-2019, in %.
+Treatment:  AJR protection against expropriation risk, 1985-95 (`risk`).
+Instrument: AJR log settler mortality (`logmort0`), for the first stage only.
+Controls:   fixed before 1995 or time-invariant. The QoG cross-section reports 2022 values, so
+            only its historical or time-invariant variables are used.
 """
 
 import sys
@@ -19,18 +18,17 @@ from config import GROWTH_END, GROWTH_START, PROCESSED, RAW
 
 ISO_FIX = {"ZAR": "COD"}  # AJR uses the pre-1997 code for the DR Congo
 
-# --- AJR (2012 reply data; 64 countries) ---------------------------------------------------
+# --- AJR (2012 reply data) -----------------------------------------------------------------
 ajr = pd.read_stata(RAW / "ajr_maketable.dta")
 ajr["iso3"] = ajr.shortnam.replace(ISO_FIX)
 ajr = ajr.rename(columns={"longname": "country"})[
-    ["iso3", "country", "risk", "logmort0", "logmortcap250", "logmortjam", "logmortnaval1",
-     "latitude", "malfal94", "edes1975", "loggdp"]]
+    ["iso3", "country", "risk", "logmort0", "latitude", "malfal94", "edes1975"]]
 
-# --- PWT 10.01: growth, initial income, pre-1995 averages ---------------------------------
+# --- PWT 10.01: growth, initial income, 1985-94 averages -----------------------------------
 pwt = pd.read_excel(RAW / "pwt1001.xlsx", sheet_name="Data")
 pwt = pwt[pwt.countrycode.isin(ajr.iso3)].set_index(["countrycode", "year"])
-y_na = np.log(pwt.rgdpna / pwt["pop"])  # national-accounts series: for growth over time
-y_pp = np.log(pwt.rgdpe / pwt["pop"])   # expenditure-side PPP series: for cross-country levels
+y_na = np.log(pwt.rgdpna / pwt["pop"])  # constant national prices: growth over time
+y_pp = np.log(pwt.rgdpe / pwt["pop"])   # PPP: cross-country levels
 
 T = GROWTH_END - GROWTH_START
 pre = pwt.loc[pd.IndexSlice[:, GROWTH_START - 10:GROWTH_START - 1], :].groupby(level=0)
@@ -46,20 +44,20 @@ p = pd.DataFrame({
     "open_pre": pre.csh_x.mean() - pre.csh_m.mean(),  # csh_m is negative in PWT
 }).rename_axis("iso3").reset_index()
 
-# --- QoG cross-section: historical / time-invariant variables only ------------------------
+# --- QoG cross-section: historical or time-invariant variables -----------------------------
 qog = pd.read_csv(RAW / "qog_std_cs.csv", low_memory=False)
 qog = qog.rename(columns={"ccodealp": "iso3"})[
     ["iso3", "ccodecow", "al_ethnic2000", "al_religion2000", "sai_statehiste01",
      "wdi_area", "wdi_precip", "ht_colonial", "ht_region"]]
 qog["lnarea"] = np.log(qog.pop("wdi_area"))
 
-# --- Polity5: mean polity2 over the 10 years before the growth window (robustness only) ----
+# --- Polity5: mean polity2, 1985-94 (alternative treatment) --------------------------------
 pol = pd.read_excel(RAW / "p5v2018.xls")
 pol = (pol[pol.year.between(GROWTH_START - 10, GROWTH_START - 1)]
        .groupby("ccode").polity2.mean().rename("polity2_pre").reset_index()
        .rename(columns={"ccode": "ccodecow"}))
 
-# --- Merge: AJR defines the sample; others are left-joined ---------------------------------
+# --- Merge: AJR defines the sample -----------------------------------------------------------
 df = (ajr.merge(p, on="iso3", how="left")
          .merge(qog, on="iso3", how="left")
          .merge(pol, on="ccodecow", how="left"))

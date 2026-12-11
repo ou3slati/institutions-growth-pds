@@ -1,11 +1,8 @@
 """Build the candidate control set x_i and Table 1.
 
-Raw controls are grouped. Continuous controls enter as levels, squares and pairwise interactions;
-region and colonizer enter as dummies. Initial income (lny0) is not a candidate: it is always
-included, as in any conditional-convergence growth regression (BCH's amelioration set).
-
-The `initial` group is measured before 1995 but may itself reflect institutions (bad controls);
-`predetermined` marks the groups that are time-invariant or historical.
+Continuous controls enter as levels, squares and pairwise interactions; region and colonizer as
+indicators. Initial income is always included, so it is not a candidate. The `initial` group
+predates 1995 but may reflect institutions; `predetermined` marks the other groups and their terms.
 """
 
 import sys
@@ -50,7 +47,7 @@ for name, code in COLONIZERS.items():
     df[name] = (df.ht_colonial == code).astype(float).where(df.ht_colonial.notna())
 dummies = list(REGIONS) + list(COLONIZERS)
 
-# --- Complete cases on everything used; log who drops and why ------------------------------
+# --- Complete cases; log who drops and why --------------------------------------------------
 needed = list(CORE) + list(CONTINUOUS) + dummies
 miss = df[needed].isna()
 dropped = df.loc[miss.any(axis=1), ["iso3", "country"]].assign(
@@ -58,7 +55,7 @@ dropped = df.loc[miss.any(axis=1), ["iso3", "country"]].assign(
 df = df.loc[~miss.any(axis=1)].reset_index(drop=True)
 dropped.to_csv(PROCESSED / "dropped_countries.csv", index=False)
 
-# --- Expand: levels, squares, pairwise interactions of continuous; dummies as levels -------
+# --- Expand ---------------------------------------------------------------------------------
 LABELS = {**CORE, **{v: lab for v, (lab, _, _) in CONTINUOUS.items()},
           "latam": "Region: Latin America", "mena": "Region: N. Africa and Middle East",
           "ssa": "Region: Sub-Saharan Africa", "asia": "Region: South and South-East Asia",
@@ -86,12 +83,11 @@ for v in COLONIZERS:
     add(v, df[v], "colonizer", "dummy", "QoG (Hadenius-Teorell)", True)
 
 X = pd.DataFrame(cols)
-keep = (X.std() > 0).to_numpy()           # no constant columns in this sample
+keep = (X.std() > 0).to_numpy()           # drop constant columns
 X, rows = X.loc[:, keep], [r for r, k in zip(rows, keep) if k]
 dictionary = pd.DataFrame(rows)
 
-analysis = pd.concat([df[["iso3", "country", "logmortcap250", "logmortjam", "polity2_pre"]
-                         + list(CORE)], X], axis=1)
+analysis = pd.concat([df[["iso3", "country", "polity2_pre"] + list(CORE)], X], axis=1)
 analysis.to_csv(PROCESSED / "analysis.csv", index=False)
 dictionary.to_csv(PROCESSED / "control_dictionary.csv", index=False)
 
@@ -100,9 +96,9 @@ print(f"n = {n} countries ({len(dropped)} dropped), p = {p} candidate controls "
       f"({dictionary.predetermined.sum()} predetermined); rank(X) = {np.linalg.matrix_rank(X.values)}")
 print(dropped.to_string(index=False))
 
-# --- Table 1: summary statistics of outcome, treatment, instrument, raw controls -----------
-blocks =[("Outcome, treatment, instrument", list(CORE)),
-          ("Candidate controls: geography and history",
+# --- Table 1 --------------------------------------------------------------------------------
+blocks = [("Outcome, treatment, instrument", list(CORE)),
+          ("Candidate controls: geography, history, fractionalization",
            [v for v, (_, g, _) in CONTINUOUS.items() if g in {"geography", "history", "fractionalization"}]),
           ("Candidate controls: initial conditions",
            [v for v, (_, g, _) in CONTINUOUS.items() if g == "initial"]),

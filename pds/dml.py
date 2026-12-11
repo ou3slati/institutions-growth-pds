@@ -1,10 +1,8 @@
 """Double/debiased ML for the partially linear model (Chernozhukov et al., 2018).
 
-y = d*alpha + g(x) + e,  d = m(x) + v.  With K-fold cross-fitting, l(x) = E[y|x] and m(x) are
-learned out of fold, and alpha solves the Neyman-orthogonal ("partialling-out") moment
-    E[(y - l(x) - alpha (d - m(x))) (d - m(x))] = 0.
-Repeated over S random splits; alpha and its variance are aggregated by the median
-(Chernozhukov et al., 2018, Section 3.4).
+l(x) = E[y|x] and m(x) = E[d|x] are learned out of fold (K-fold cross-fitting) and alpha solves
+E[(y - l(x) - alpha (d - m(x))) (d - m(x))] = 0. Estimates and variances are aggregated over
+repeated splits by the median (their Section 3.4).
 """
 
 import numpy as np
@@ -33,13 +31,12 @@ class PostRLasso(BaseEstimator, RegressorMixin):
         return np.column_stack([np.ones(len(X)), X[:, self.sel_]]) @ self.coef_
 
 
-def lasso_learner(seed=0, c=1.1, gamma=0.05):
+def lasso_learner(c=1.1, gamma=0.05):
     return PostRLasso(c, gamma)
 
 
 def forest_learner(seed=0, max_features=1.0, min_samples_leaf=3):
-    # max_features=1.0 (all features per split): with fewer, the forest underfits confounding and
-    # DML is biased in small samples (see tests); 1/3 is reported as a sensitivity check.
+    # All features per split: with 1/3 the forest underfits the confounding and DML is biased.
     return RandomForestRegressor(n_estimators=300, min_samples_leaf=min_samples_leaf,
                                  max_features=max_features, random_state=seed, n_jobs=-1)
 
@@ -56,7 +53,7 @@ def _one_split(y, d, X, learner, folds, seed):
 
 
 def dml_plr(y, d, X, learner, folds=5, repeats=50, seed=0):
-    """Return dict with alpha, se (median over `repeats` splits) and the per-split estimates."""
+    """Return alpha and se (medians over `repeats` splits) and the per-split estimates."""
     y, d, X = (np.asarray(a, float) for a in (y, d, X))
     draws = np.array([_one_split(y, d, X, learner, folds, seed + s) for s in range(repeats)])
     a_med = np.median(draws[:, 0])

@@ -14,7 +14,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from config import LASSO_C, LASSO_GAMMA, PROCESSED, SEED, TABLES
-from pds import benchmark, double_selection, dml_plr, forest_learner, lasso_learner, ols, single_selection
+from pds import (benchmark, dml_plr, double_selection, forest_learner, lasso_learner, ols,
+                 single_selection)
 
 OUT = TABLES.parent
 DML_REPEATS = 50
@@ -24,7 +25,7 @@ dic = pd.read_csv(PROCESSED / "control_dictionary.csv")
 y, d, w = a.growth.to_numpy(), a.risk.to_numpy(), a.lny0.to_numpy()
 n = len(a)
 
-# Hand-picked specifications a typical cross-country paper would report.
+# Controls a typical cross-country paper would use.
 HAND = {"A": ["latitude", "malfal94", "al_ethnic2000", "ssa", "latam"],
         "B": ["latitude", "malfal94", "al_ethnic2000", "ssa", "latam",
               "hc0", "inv_pre", "gov_pre", "open_pre", "popgr_pre"]}
@@ -43,7 +44,7 @@ def run_panel(key):
         "Hand-picked controls": benchmark(y, d, X, [idx[v] for v in HAND[key]], W=w),
         "Post-single-selection": single_selection(y, d, X, **lasso),
         "Post-double-selection": double_selection(y, d, X, **lasso),
-        "DML, Lasso": dml_plr(y, d, np.column_stack([w, X]), lasso_learner(SEED),
+        "DML, Lasso": dml_plr(y, d, np.column_stack([w, X]), lasso_learner(LASSO_C, LASSO_GAMMA),
                               repeats=DML_REPEATS, seed=SEED),
         "DML, random forest": dml_plr(y, d, np.column_stack([w, a[raw].to_numpy()]),
                                       forest_learner(SEED), repeats=DML_REPEATS, seed=SEED),
@@ -70,7 +71,7 @@ est, sel = pd.DataFrame(rows), pd.DataFrame(sel, columns=["panel", "equation", "
 est.to_csv(OUT / "estimates.csv", index=False)
 sel.to_csv(OUT / "selected_controls.csv", index=False)
 
-# First stage of the settler-mortality instrument, with and without initial income.
+# First stage of settler mortality, with and without initial income.
 one = np.ones(n)
 fs = []
 for spec, Z in (("no controls", np.column_stack([a.logmort0, one])),
@@ -97,7 +98,7 @@ for e in pA.index:
 lines += [r"\bottomrule", r"\end{tabular}", r"\begin{tablenotes}\footnotesize",
           rf"\item \textit{{Notes:}} $n = {n}$. Outcome: average annual growth of real GDP per capita, "
           r"1995--2019 (percentage points). $\hat\alpha$: effect of a one-point increase in "
-          r"protection against expropriation risk (0--10 scale; sample SD 1.47). Log GDP per capita "
+          rf"protection against expropriation risk (0--10 scale; sample SD {d.std(ddof=1):.2f}). Log GDP per capita "
           r"in 1995 is included in every specification. $k$: controls in the final regression "
           r"besides initial income. OLS-based rows use HC3 standard errors; Lasso penalty "
           rf"$\lambda = 2c\sqrt{{n}}\,\Phi^{{-1}}(1-\gamma/2p)$, $c = {LASSO_C}$, $\gamma = {LASSO_GAMMA}$. "

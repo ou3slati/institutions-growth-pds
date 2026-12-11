@@ -6,22 +6,20 @@ controls chosen by post-double-selection. The estimate is 0.054 percentage point
 per point of protection, with a 95 percent confidence interval of $[-0.49, 0.60]$; no estimator or
 specification produces an interval that excludes zero.
 
-The comparison of estimators shows how much the choice of controls matters even when the
-qualitative conclusion does not change. Point estimates range from $-0.06$ to 0.22 across
-estimators. Post-single-selection misses the controls that predict the treatment, and its estimate
-moves from 0.06 to 0.21 when only the candidate set changes. In a Monte Carlo calibrated to these
-data, its 95 percent intervals cover the true effect in 89 percent of replications, and in 80
-percent when confounding is stronger; post-double-selection covers in 95 to 96 percent. The
-practical lesson for cross-country work is that selecting controls by their fit to the outcome
-alone produces intervals that are too narrow, in samples of the size the literature uses.
+The choice of controls matters even though the conclusion does not change. Point estimates range
+from $-0.06$ to 0.22 across estimators. Post-single-selection misses the controls that predict
+the treatment, and its estimate moves from 0.06 to 0.21 when only the candidate set changes. In a
+Monte Carlo calibrated to these data, its 95 percent intervals cover the true effect in 89
+percent of replications, and in 80 percent when confounding is stronger; post-double-selection
+covers in 95 to 96 percent. In samples of this size, selecting controls by their fit to the
+outcome alone produces intervals that are too narrow.
 
 \paragraph{Limitations.}
 \begin{enumerate}
 \item \textit{Identification.} The estimate rests on selection on observables. Institutions are
-plausibly endogenous to expected growth and to unobserved historical factors, and no set of
-observed controls rules this out. The settler-mortality instrument has no first stage once 1995
-income is held fixed ($F = 0.005$), so I cannot use it. The estimate is a conditional association,
-not a causal effect.
+plausibly endogenous to expected growth and to unobserved historical factors, and settler
+mortality has no first stage once 1995 income is held fixed ($F = 0.005$). The estimate is a
+conditional association, not a causal effect.
 \item \textit{Initial income.} Conditioning on 1995 income, itself an outcome of institutions,
 changes the estimand to the effect of institutions beyond the level difference already embodied
 in that income. Without it, the estimate is $-0.20$. Neither specification identifies the total
@@ -34,19 +32,18 @@ is not.
 the application, so it is sparse by construction. It shows how the estimators behave if
 approximate sparsity holds; it does not test whether it holds.
 \item \textit{Measurement.} Expropriation risk is an expert rating, not a direct measure of
-property rights, and measurement error attenuates $\hat\alpha$ toward zero. Mali's growth series
+property rights; classical measurement error would attenuate the estimates toward zero. Mali's growth series
 contains a jump of 15.8 log points in 1996; excluding it raises the estimate to 0.167.
 \item \textit{Sample and window.} The AJR base sample covers former colonies with settler-mortality
 data, and five of them are dropped for missing controls, so the results need not hold for other
 countries. The growth window is fixed at 1995--2019; I do not vary it.
 \end{enumerate}
 
-\paragraph{Extensions.} Three extensions follow. First, exact post-selection inference conditional
+\paragraph{Extensions.} First, exact post-selection inference conditional
 on the Lasso selection event \citep{lee2016exact} gives intervals valid given the selected model,
 under Gaussian errors, without requiring that model to approximate the true one. Its target is the
-coefficient on $d_i$ in the selected model rather than $\alpha_0$, so comparing the two would show
-how much the conclusion relies on approximate sparsity.
-Second, a panel of growth over successive windows, with country fixed effects, would remove
+coefficient on $d_i$ in the selected model rather than $\alpha_0$; comparing the two would show
+how much the conclusion relies on approximate sparsity. Second, a panel of growth over successive windows, with country fixed effects, would remove
 time-invariant confounders that the cross-section cannot. Third, an instrument that predicts
 institutions conditional on initial income would allow a causal interpretation; settler mortality
 is not one.

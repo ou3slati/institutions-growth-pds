@@ -2,7 +2,7 @@ PY ?= python3
 
 .PHONY: all test data estimate paper clean
 
-all: test data estimate paper
+all: data test estimate paper
 
 test:
 	$(PY) tests/test_pds.py

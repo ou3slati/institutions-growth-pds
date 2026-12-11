@@ -1,12 +1,10 @@
-"""Monte Carlo calibrated to the data (Table 5): how do the estimators behave in data shaped like
-ours, where the truth is known?
+"""Monte Carlo calibrated to the data (Table 5).
 
-Design. Keep the observed controls X (n = 59, p = 127) and initial income. Fit the treatment and
-outcome equations on the controls post-double-selection picked, then regenerate
+Observed controls and initial income are held fixed. The treatment and outcome equations are fit on
+the controls post-double-selection selected, and data are regenerated as
     d* = d_hat + v*,   y* = alpha0 d* + g_hat + e*,
-with wild-bootstrap errors (observed residuals times Rademacher signs) and alpha0 = 0. Design 2
-multiplies the outcome coefficients on the treatment-equation controls by `STRONG`, making them
-confounders that single selection can still miss.
+with wild-bootstrap errors and alpha0 = 0. The second design multiplies the outcome coefficients on
+the treatment-equation controls by STRONG.
 """
 
 import sys
@@ -38,14 +36,14 @@ def fit(target, cols):
 
 
 Zd, bd, vd = fit(a.risk.to_numpy(), I_d)
-Zy, by, ey = fit(a.growth.to_numpy(), true)       # outcome equation on the true control set
+Zy, by, ey = fit(a.growth.to_numpy(), true)
 d_hat = Zd @ bd
 
 rng = np.random.default_rng(SEED)
 rows = []
 for design, mult in (("Calibrated", 1.0), ("Stronger confounding", STRONG)):
     b = by.copy()
-    for j in I_d:                                  # scale outcome coefficients on I_d controls
+    for j in I_d:
         b[2 + true.index(j)] *= mult
     g_hat = Zy @ b
     out = {k: [] for k in ("Initial income only", "Post-single-selection",

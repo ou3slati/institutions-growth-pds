@@ -2,9 +2,8 @@
 
 \subsection{Main estimates}
 
-Table~\ref{tab:estimates} reports the six estimates for each candidate set. No estimate is
-statistically different from zero at the 5 percent level, and every 95 percent confidence
-interval contains zero.
+Table~\ref{tab:estimates} reports six estimates for each candidate set. Every 95 percent
+confidence interval contains zero.
 
 Conditional on initial income alone, a one-point increase in protection against expropriation
 risk is associated with 0.224 percentage points of additional annual growth (SE 0.258). Adding
@@ -26,9 +25,9 @@ Table~\ref{tab:selected} lists the controls post-double-selection keeps. In the 
 equation, the Lasso selects the Latin America and Spanish-colonizer indicators. The two overlap
 almost completely (all 17 former Spanish colonies in the sample are in Latin America, and 17 of
 its 19 Latin American countries are former Spanish colonies), so only their sum is well
-determined: at the same 1995 income, former Spanish colonies in Latin
-America score 0.95 points lower on protection against expropriation. In the outcome equation, it selects the South and South-East Asia indicator and
-the interaction of precipitation with state history. No term involving a 1985--95 initial
+determined: at the same 1995 income, former Spanish colonies in Latin America score 0.95 points
+lower on protection against expropriation. In the outcome equation, the Lasso selects the South
+and South-East Asia indicator and the interaction of precipitation with state history. No term involving a 1985--95 initial
 condition is selected, so sets A and B produce the same final regression.
 
 Post-single-selection keeps one control and misses both treatment-equation controls. Its choice
@@ -40,29 +39,30 @@ weak outcome predictor survives the penalty depends on small changes in the sele
 
 \subsection{Sensitivity}
 
-Table~\ref{tab:sensitivity} varies one choice at a time. Every 95 percent interval contains zero.
+Table~\ref{tab:sensitivity} varies one choice at a time; every 95 percent interval contains zero.
 Across the penalty constants $c \in \{1.0, 1.1, 1.5\}$ and $\gamma \in \{0.05, 0.1\}$, the estimate
 ranges from 0.054 to 0.201; the largest value comes from $c = 1.5$, which keeps a single control.
 Forcing the ten hand-picked controls into the final regression gives 0.075. Excluding Mali raises
 the estimate to 0.167; excluding Venezuela gives 0.070.
 
-Two variations change the sign. Without initial income, post-double-selection gives $-0.200$
+Two post-double-selection variations change the sign. Without initial income, post-double-selection gives $-0.200$
 (SE 0.255) and OLS without any controls $-0.061$ (SE 0.151). Conditioning on 1995 income raises
 the estimate by 0.25 to 0.29. This is the expected direction: expropriation risk and 1995 income
 are strongly correlated (0.78), and 1995 income predicts slower subsequent growth
-($-0.27$ percentage points per log point, SE 0.19). With Polity2 \citep{marshall2020polity5} averaged over 1985--94 as the treatment, the
-estimate is $-0.82$ percentage points per 10 Polity points (SE 0.72).
+($-0.27$ percentage points per log point, SE 0.19). With Polity2 \citep{marshall2020polity5}
+averaged over 1985--94 as the treatment, the estimate is $-0.82$ percentage points per 10 Polity
+points (SE 0.72).
 
-The DML estimates depend on the learner and the sample split more than the OLS-based estimates
-depend on tuning. With a third of the features per split, the random forest gives $-0.11$; with a
+DML depends more on the learner and the sample split than post-double-selection does on its
+tuning. With a third of the features per split, the random forest gives $-0.11$; with a
 leaf size of 1, $-0.05$. Across 50 random splits, the DML-Lasso estimate ranges from 0.00 to
 0.50, and its median over a second set of 50 splits is 0.180. At $n = 59$, a single split does not
 yield a reliable DML estimate.
 
 \subsection{Monte Carlo calibrated to the data}
 
-The estimates in Table~\ref{tab:estimates} do not reveal which estimator is closer to the truth.
-Table~\ref{tab:montecarlo} answers that question in data shaped like these. I hold the observed
+Table~\ref{tab:estimates} cannot show which estimator is closer to the truth;
+Table~\ref{tab:montecarlo} does so in data shaped like these. I hold the observed
 controls and initial income fixed, regenerate the treatment and the outcome from equations fit on
 the controls in Table~\ref{tab:selected}, set $\alpha_0 = 0$, and draw errors by wild bootstrap
 from the observed residuals.
@@ -76,10 +76,9 @@ covers 94.8 percent (bias 0.049), while post-single-selection falls to 80.2 perc
 and initial income only to 77.9 percent (bias 0.339). Post-single-selection keeps 1.4 to 1.5
 controls on average and post-double-selection 3.0 to 3.1, against 4 in the true model.
 
-The simulation thus reproduces, at $n = 59$ and $p = 127$, the pattern in the Monte Carlo of
+The simulation reproduces, at $n = 59$ and $p = 127$, the pattern in the Monte Carlo of
 \citet{belloni2014inference}: selecting on the outcome equation alone omits confounders that
-predict the treatment, biases the estimate and produces intervals that are too narrow, while
-double selection does not.
+predict the treatment, biases the estimate and yields intervals that are too narrow.
 
 \begin{table}[htbp]\centering
 \caption{Estimated effect of institutions, by estimator}\label{tab:estimates}

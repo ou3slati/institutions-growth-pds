@@ -15,21 +15,20 @@ be approximated by a linear combination of at most $s \ll n$ elements of $x_i$, 
 approximation error of order $\sqrt{s/n}$; which elements is unknown.
 
 The identifying assumption is selection on observables: conditional on $w_i$ and $x_i$,
-variation in $d_i$ is unrelated to $\zeta_i$. It is a strong assumption here, for two reasons.
+variation in $d_i$ is unrelated to $\zeta_i$. It is strong here for two reasons.
 First, institutions are plausibly endogenous to expected growth and to unobserved cultural and
 historical factors, and no candidate control removes that. Second, initial income is itself an
-outcome of institutions; this is the central result of \citet{acemoglu2001colonial}. Conditioning
+outcome of institutions, the central result of \citet{acemoglu2001colonial}. Conditioning
 on $w_i$ therefore identifies the effect of institutions on growth beyond the level difference
 already embodied in 1995 income, not their total effect. Table~\ref{tab:sensitivity} reports
 estimates without $w_i$.
 
 The AJR instrument does not resolve this. Log settler mortality predicts expropriation risk
 unconditionally (coefficient $-0.633$, SE 0.176, first-stage $F = 12.9$) but not conditional on
-initial income ($-0.015$, SE 0.212, $F = 0.005$). This is what one would expect if mortality
-affects 1995 income through institutions: once $w_i$ is held fixed, the instrument carries no
-information about $d_i$. I
-therefore estimate $\alpha_0$ under selection on observables and treat the result as conditional
-association, not as a causal effect.
+initial income ($-0.015$, SE 0.212, $F = 0.005$). This is expected if mortality affects 1995
+income through institutions: once $w_i$ is held fixed, the instrument carries no information about
+$d_i$. I therefore estimate $\alpha_0$ under selection on observables and interpret it as a
+conditional association, not a causal effect.
 
 \subsection{Estimators}
 
@@ -37,8 +36,8 @@ I compare five estimators, from least to most robust to the choice of controls. 
 $w_i$ and an intercept.
 \begin{enumerate}
 \item \textit{Initial income only}: OLS of $y_i$ on $d_i$ and $w_i$.
-\item \textit{Hand-picked controls}: OLS adding a specification a typical cross-country paper
-would report. For set A: latitude, malaria, ethnic fractionalization and the Sub-Saharan Africa
+\item \textit{Hand-picked controls}: OLS adding controls a typical cross-country paper would
+use. For set A: latitude, malaria, ethnic fractionalization and the Sub-Saharan Africa
 and Latin America indicators. For set B: these plus five initial conditions in the
 style of \citet{barro1991economic} (human capital, investment, government consumption, trade,
 population growth).
@@ -51,8 +50,8 @@ of $y_i$ on $d_i$, $w_i$ and $x_{ij}$, $j \in \Ione \cup \Itwo$ \citep{belloni20
 Neyman-orthogonal moment $E[(y_i - \ell(w_i,x_i) - \alpha(d_i - m(w_i,x_i)))(d_i - m(w_i,x_i))] = 0$,
 with $\ell = E[y \mid w, x]$ and $m = E[d \mid w, x]$ estimated out of fold by 5-fold
 cross-fitting. I use two learners: post-Lasso on the expanded set $x_i$, and a random forest on
-the raw controls (16 in set A, 22 in set B). Estimates are the median over 50 random splits, with the variance adjusted
-for split-to-split variation.
+the raw controls (16 in set A, 22 in set B). Estimates are the median over 50 random splits, with
+the variance adjusted for split-to-split variation.
 \end{enumerate}
 
 Every Lasso step uses the feasible Lasso of \citet{belloni2012sparse}, with penalty level
@@ -65,9 +64,8 @@ guarantee and fails when a control predicts $d_i$ strongly but $y_i$ weakly.
 
 The random forest uses 300 trees, a minimum leaf size of 3 and all features at each split. With
 a third of the features per split, the conventional default, the forest underfits the
-confounding in samples of this size and the DML estimate is biased: in a test design with true
-$\alpha_0 = 0.5$ and $n = 400$, it returns 0.81. Table~\ref{tab:sensitivity} reports the
-application with the conventional setting.
+confounding and the DML estimate is biased: in a test design with true $\alpha_0 = 0.5$ and
+$n = 400$, it returns 0.81. Table~\ref{tab:sensitivity} reports the conventional setting.
 
-Asymptotic guarantees are a weak reassurance at $n = 59$. Section~\ref{sec:results} therefore
-also reports a Monte Carlo calibrated to these data, in which the true effect is known.
+Asymptotic guarantees are weak reassurance at $n = 59$, so Section~\ref{sec:results} also reports
+a Monte Carlo calibrated to these data, in which the true effect is known.
