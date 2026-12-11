@@ -17,9 +17,11 @@ estimate:
 	$(PY) scripts/05_sensitivity.py
 	$(PY) scripts/06_montecarlo.py
 
+LATEX = pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+
 paper:
-	cd paper && pdflatex -interaction=nonstopmode main.tex >/dev/null && bibtex main >/dev/null \
-	  && pdflatex -interaction=nonstopmode main.tex >/dev/null && pdflatex -interaction=nonstopmode main.tex >/dev/null
+	@cd paper && ($(LATEX) && bibtex main >/dev/null && $(LATEX) && $(LATEX)) \
+	  || (echo "LaTeX failed:"; grep -A3 '^!' main.log; grep -i error main.blg 2>/dev/null; exit 1)
 	@echo "paper/main.pdf built"
 
 clean:
