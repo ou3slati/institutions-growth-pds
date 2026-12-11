@@ -1,14 +1,61 @@
 \section{Data}\label{sec:data}
 
-% Drafted in Phase 3. Plan:
-% - Sources and versions: PWT 10.01, QoG Standard (cross-section), Polity5, AJR (2001).
-% - Merge on ISO3; final n; countries dropped and why (from data/processed/dropped_countries.csv).
-% - Outcome y_i, treatment d_i, raw controls grouped (geography, colonial history, human capital,
-%   demographics, macro policy).
-% - Construction of x_i: levels, squares, pairwise interactions; raw count -> p. State p/n.
-% - Table 1.
+\paragraph{Sample.} The sample is the 64 former colonies in the base sample of
+\citet{acemoglu2001colonial}, as distributed with their reply to \citet{albouy2012colonial}
+\citep{acemoglu2012reply}. Five countries lack at least one control: the Bahamas, Guinea, Hong
+Kong, Malta and Sudan. Dropping them leaves $n = 59$. Table~\ref{tab:summary} reports summary
+statistics for this sample.
 
-[Draft pending.]
+\paragraph{Outcome.} The outcome $y_i$ is average annual growth of real GDP per capita,
+\begin{equation}
+y_i = \frac{100}{24}\left(\ln Y_{i,2019} - \ln Y_{i,1995}\right),
+\end{equation}
+where $Y_{it}$ is real GDP at constant national prices divided by population, from the Penn
+World Table 10.01 \citep[\texttt{rgdpna}/\texttt{pop};][]{feenstra2015next}. The window starts
+after the period over which the treatment is measured and ends in the last year of PWT 10.01.
+Mean growth is 2.07 percentage points a year (SD 1.66), from $-3.83$ in Venezuela to 5.65 in Mali.
+Mali's series rises by 15.8 log points in 1996 alone; Section~\ref{sec:results}
+reports estimates without it.
+
+\paragraph{Treatment and initial income.} The treatment $d_i$ is the AJR measure of average
+protection against expropriation risk over 1985--95, on a 0--10 scale with higher values
+meaning more protection (mean 6.50, SD 1.47). Every specification includes initial income
+$w_i$, log GDP per capita in 1995 at purchasing power parity (PWT \texttt{rgdpe}/\texttt{pop}),
+as in conditional-convergence regressions since \citet{barro1991economic}. Log settler mortality,
+the AJR instrument, is used only to document its first stage (Section~\ref{sec:models}).
+
+\paragraph{Candidate controls.} Fourteen continuous controls fall into four groups:
+\begin{itemize}
+\item \textit{Geography}: absolute latitude and the 1994 falciparum malaria index (AJR); log land
+area and long-run average precipitation (World Development Indicators, via the Quality of
+Government Standard Dataset, \citealp{qog2026}).
+\item \textit{History}: the share of the population of European descent in 1975 (AJR) and the
+state history index of \citet{borcan2018state}.
+\item \textit{Fractionalization}: ethnic and religious fractionalization
+\citep{alesina2003fractionalization}.
+\item \textit{Initial conditions}: the PWT human capital index in 1995; 1985--94 averages of the
+investment, government consumption and trade shares of GDP and of population growth; and log
+population in 1995.
+\end{itemize}
+Eight indicators complete the set: five regions (Latin America, North Africa and the Middle East,
+Sub-Saharan Africa, South and South-East Asia, the Caribbean; base: Western offshoots) and three
+colonizers (British, French, Spanish; base: other or never colonized), both from the QoG. The QoG
+cross-section records each variable's value for 2022, after the growth window, so I take from it
+only variables that are time-invariant or that QoG itself treats as historical.
+
+\paragraph{The candidate set.} The vector $x_i$ contains the 14 continuous controls, their
+squares and their 91 pairwise interactions, plus the 8 indicators: $p = 127$ candidate controls
+for $n = 59$ countries. OLS on the full set is infeasible, so some form of selection is
+unavoidable. I report results for two candidate sets:
+\begin{itemize}
+\item \textit{Set A} ($p = 52$): geography, history, fractionalization, their squares and
+interactions, and the indicators. All are fixed before 1995 or time-invariant.
+\item \textit{Set B} ($p = 127$): set A plus the 75 terms that involve an initial condition.
+\end{itemize}
+Set B follows the practice of conditioning on initial investment, schooling and openness
+\citep{barro1991economic}. Its additional terms are measured before the growth window but may
+themselves reflect institutions; conditioning on them then removes part of the effect being
+estimated. Comparing sets A and B shows how much this matters.
 
 \begin{table}[htbp]\centering
 \caption{Summary statistics}\label{tab:summary}

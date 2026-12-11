@@ -86,6 +86,9 @@ and South/South-East Asia (outcome equation); single selection keeps one outcome
 misses both treatment-side controls. In a Monte Carlo calibrated to these data, double-selection
 CIs cover at 95.7% versus 89.0% for single selection (80.2% with stronger confounding).
 
+Random-forest DML estimates can differ in the third decimal across machines and scikit-learn
+versions (e.g. -0.063 vs -0.064); all other numbers are exactly reproducible.
+
 ## Conventions
 
 - Every number in the paper comes from a script; tables are written to `output/tables/` and

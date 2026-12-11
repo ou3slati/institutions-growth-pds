@@ -1,21 +1,73 @@
 \section{Models}\label{sec:models}
 
-% Drafted in Phase 3. Plan:
-% - Partially linear model, eqs. (1)-(2) below; approximate sparsity; growth condition.
-% - Identifying assumption: selection on observables. State its weakness for institutions here,
-%   not only in Section 5.
-% - Estimators, least to most defensible: (i) benchmark OLS with a hand-picked control set;
-%   (ii) post-single-selection \ahat; (iii) post-double-selection \acheck; (iv) DML with
-%   cross-fitting, Lasso and random-forest learners.
-% - Tuning: lambda = 2c sqrt(n) Phi^{-1}(1 - gamma/2p), c = 1.1, gamma = .05; HC3 errors.
-% - No IV: log settler mortality predicts risk unconditionally (-0.63, t^2 = 12.9) but not
-%   conditional on 1995 log income (-0.015, SE 0.21). Report this; it motivates the
-%   selection-on-observables design and is a limitation (Section 5).
-% - Sensitivity: with and without lny0 forced in (lny0 is itself an outcome of institutions).
+\subsection{Model and identification}
 
-[Draft pending.]
-
+I estimate the partially linear model of \citet{belloni2014inference}, with initial income $w_i$
+entering every equation:
 \begin{align}
-y_i &= d_i\alpha_0 + x_i'\beta_{g0} + r_{gi} + \zeta_i, \label{eq:outcome}\\
-d_i &= x_i'\beta_{m0} + r_{mi} + v_i. \label{eq:treatment}
+y_i &= d_i\alpha_0 + w_i\gamma_0 + g(x_i) + \zeta_i, \qquad E[\zeta_i \mid d_i, w_i, x_i] = 0, \label{eq:outcome}\\
+d_i &= w_i\delta_0 + m(x_i) + v_i, \qquad\qquad\; E[v_i \mid w_i, x_i] = 0. \label{eq:treatment}
 \end{align}
+The parameter $\alpha_0$ is the change in average annual growth, in percentage points, from a
+one-point increase in protection against expropriation risk, holding initial income and the
+controls fixed. The functions $g$ and $m$ are unknown. Approximate sparsity requires that each
+be approximated by a linear combination of at most $s \ll n$ elements of $x_i$, with
+approximation error of order $\sqrt{s/n}$; which elements is unknown.
+
+The identifying assumption is selection on observables: conditional on $w_i$ and $x_i$,
+variation in $d_i$ is unrelated to $\zeta_i$. It is a strong assumption here, for two reasons.
+First, institutions are plausibly endogenous to expected growth and to unobserved cultural and
+historical factors, and no candidate control removes that. Second, initial income is itself an
+outcome of institutions; this is the central result of \citet{acemoglu2001colonial}. Conditioning
+on $w_i$ therefore identifies the effect of institutions on growth beyond the level difference
+already embodied in 1995 income, not their total effect. Table~\ref{tab:sensitivity} reports
+estimates without $w_i$.
+
+The AJR instrument does not resolve this. Log settler mortality predicts expropriation risk
+unconditionally (coefficient $-0.633$, SE 0.176, first-stage $F = 12.9$) but not conditional on
+initial income ($-0.015$, SE 0.212, $F = 0.005$). This is what one would expect if mortality
+affects 1995 income through institutions: once $w_i$ is held fixed, the instrument carries no
+information about $d_i$. I
+therefore estimate $\alpha_0$ under selection on observables and treat the result as conditional
+association, not as a causal effect.
+
+\subsection{Estimators}
+
+I compare five estimators, from least to most robust to the choice of controls. Each includes
+$w_i$ and an intercept.
+\begin{enumerate}
+\item \textit{Initial income only}: OLS of $y_i$ on $d_i$ and $w_i$.
+\item \textit{Hand-picked controls}: OLS adding a specification a typical cross-country paper
+would report. For set A: latitude, malaria, ethnic fractionalization and the Sub-Saharan Africa
+and Latin America indicators. For set B: these plus five initial conditions in the
+style of \citet{barro1991economic} (human capital, investment, government consumption, trade,
+population growth).
+\item \textit{Post-single-selection} ($\ahat$): Lasso of $y_i$ on $x_i$ after partialling out
+$d_i$ and $w_i$; then OLS of $y_i$ on $d_i$, $w_i$ and the selected controls.
+\item \textit{Post-double-selection} ($\acheck$): Lasso of $d_i$ on $x_i$ (selected set
+$\Ione$) and of $y_i$ on $x_i$ (selected set $\Itwo$), both after partialling out $w_i$; then OLS
+of $y_i$ on $d_i$, $w_i$ and $x_{ij}$, $j \in \Ione \cup \Itwo$ \citep{belloni2014inference}.
+\item \textit{Double/debiased ML} \citep{chernozhukov2018double}: $\alpha_0$ solves the
+Neyman-orthogonal moment $E[(y_i - \ell(w_i,x_i) - \alpha(d_i - m(w_i,x_i)))(d_i - m(w_i,x_i))] = 0$,
+with $\ell = E[y \mid w, x]$ and $m = E[d \mid w, x]$ estimated out of fold by 5-fold
+cross-fitting. I use two learners: post-Lasso on the expanded set $x_i$, and a random forest on
+the raw controls (16 in set A, 22 in set B). Estimates are the median over 50 random splits, with the variance adjusted
+for split-to-split variation.
+\end{enumerate}
+
+Every Lasso step uses the feasible Lasso of \citet{belloni2012sparse}, with penalty level
+$\lambda = 2c\sqrt{n}\,\Phi^{-1}(1-\gamma/2p)$, $c = 1.1$, $\gamma = 0.05$, and penalty
+loadings iterated from post-Lasso residuals. The Lasso only selects; all OLS-based estimates and
+their HC3 standard errors \citep{mackinnon1985some} come from the final regression. Under the
+conditions of \citet{belloni2014inference}, $\acheck$ is asymptotically normal and its
+confidence interval is uniformly valid over approximately sparse models; $\ahat$ has no such
+guarantee and fails when a control predicts $d_i$ strongly but $y_i$ weakly.
+
+The random forest uses 300 trees, a minimum leaf size of 3 and all features at each split. With
+a third of the features per split, the conventional default, the forest underfits the
+confounding in samples of this size and the DML estimate is biased: in a test design with true
+$\alpha_0 = 0.5$ and $n = 400$, it returns 0.81. Table~\ref{tab:sensitivity} reports the
+application with the conventional setting.
+
+Asymptotic guarantees are a weak reassurance at $n = 59$. Section~\ref{sec:results} therefore
+also reports a Monte Carlo calibrated to these data, in which the true effect is known.
