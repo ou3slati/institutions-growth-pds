@@ -21,7 +21,7 @@ pip install -r requirements.txt
 
 make test      # unit tests, a few seconds
 make data      # check raw files, merge, build controls (Table 1)
-make estimate  # Tables 2-5
+make estimate  # Tables 2-5 (about 6 minutes; DML repeats dominate)
 make paper     # paper/main.pdf
 ```
 
@@ -61,7 +61,8 @@ config.py          paths, raw file names, seed, Lasso constants
 pds/
   rlasso.py        rigorous Lasso: BCH penalty level + iterated loadings
   ols.py           OLS with HC3 (or clustered) standard errors
-  estimators.py    benchmark, all controls, single selection, double selection
+  estimators.py    benchmark, single and double selection, with always-included controls
+  dml.py           double/debiased ML, partially linear model, repeated cross-fitting
 scripts/
   01_check_data.py     verify raw inputs
   02_merge.py          merge on ISO3, log dropped countries
@@ -75,6 +76,15 @@ data/processed/    built by scripts
 output/tables/     LaTeX tables, read by the paper
 paper/             main.tex, sections/, references.bib
 ```
+
+## Results so far
+
+With n = 59, every estimator gives a small effect of expropriation risk on 1995-2019 growth,
+conditional on 1995 income, and every 95% CI includes zero (Table 2). Post-double-selection
+keeps Latin America and Spanish colonizer (treatment equation) and precipitation x state history
+and South/South-East Asia (outcome equation); single selection keeps one outcome control and
+misses both treatment-side controls. In a Monte Carlo calibrated to these data, double-selection
+CIs cover at 95.7% versus 89.0% for single selection (80.2% with stronger confounding).
 
 ## Conventions
 
@@ -90,5 +100,5 @@ paper/             main.tex, sections/, references.bib
 |---|---|
 | Estimator library + tests | done (ported, tested) |
 | Data merge, controls, Table 1 | done |
-| Estimation, sensitivity, Monte Carlo | stub |
+| Estimation, sensitivity, Monte Carlo | done |
 | Paper | skeleton |

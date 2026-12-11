@@ -1,0 +1,11 @@
+panel,equation,name,label
+A,treatment,latam,Region: Latin America
+A,treatment,spanish,Colonizer: Spanish
+A,outcome,wdi_precip*sai_statehiste01,Average precipitation (mm/yr) $\times$ State history index
+A,outcome,asia,Region: South and South-East Asia
+A,single,asia,Region: South and South-East Asia
+B,treatment,latam,Region: Latin America
+B,treatment,spanish,Colonizer: Spanish
+B,outcome,wdi_precip*sai_statehiste01,Average precipitation (mm/yr) $\times$ State history index
+B,outcome,asia,Region: South and South-East Asia
+B,single,wdi_precip*sai_statehiste01,Average precipitation (mm/yr) $\times$ State history index

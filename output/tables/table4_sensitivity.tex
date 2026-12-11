@@ -1,0 +1,25 @@
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrcrr}
+\toprule
+Specification & $\hat\alpha$ & SE & 95\% CI & $k$ & $n$ \\
+\midrule
+Baseline & 0.054 & (0.277) & [-0.49, 0.60] & 4 & 59 \\
+Penalty constant $c = 1.0$ & 0.076 & (0.273) & [-0.46, 0.61] & 5 & 59 \\
+Penalty constant $c = 1.5$ & 0.201 & (0.321) & [-0.43, 0.83] & 1 & 59 \\
+Penalty level $\gamma = 0.1$ & 0.075 & (0.267) & [-0.45, 0.60] & 4 & 59 \\
+Hand-picked controls forced in (amelioration set) & 0.075 & (0.292) & [-0.50, 0.65] & 13 & 59 \\
+Initial income not included & -0.200 & (0.255) & [-0.70, 0.30] & 5 & 59 \\
+Initial income not included, no other controls & -0.061 & (0.151) & [-0.36, 0.24] & 0 & 59 \\
+Excluding Mali & 0.167 & (0.253) & [-0.33, 0.66] & 4 & 58 \\
+Excluding Venezuela & 0.070 & (0.245) & [-0.41, 0.55] & 5 & 58 \\
+Treatment: Polity2, 1985--94 (per 10 points) & -0.821 & (0.716) & [-2.22, 0.58] & 6 & 58 \\
+DML, random forest, 1/3 of features per split & -0.105 & (0.220) & [-0.54, 0.33] &  & 59 \\
+DML, random forest, leaf size 1 & -0.046 & (0.246) & [-0.53, 0.44] &  & 59 \\
+DML, Lasso, different split seeds & 0.180 & (0.245) & [-0.30, 0.66] &  & 59 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Post-double-selection on candidate set B ($p = 127$) unless stated; each row changes one choice relative to the baseline. HC3 standard errors. DML rows: 5-fold cross-fitting, median over 20 (forest) or 50 (Lasso) splits; across the 50 Lasso splits $\hat\alpha$ ranges from -0.001 to 0.499.
+\end{tablenotes}
+\end{threeparttable}

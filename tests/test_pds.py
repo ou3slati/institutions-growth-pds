@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pds import benchmark, double_selection, ols, rlasso, single_selection
+from pds import (benchmark, dml_plr, double_selection, forest_learner, lasso_learner, ols, rlasso,
+                 single_selection)
 
 rng = np.random.default_rng(0)
 
@@ -50,6 +51,31 @@ def test_benchmark_uses_given_controls():
     X = rng.standard_normal((100, 10))
     d, y = rng.standard_normal(100), rng.standard_normal(100)
     assert list(benchmark(y, d, X, [2, 7])["selected"]) == [2, 7]
+
+
+def test_forced_control_is_partialled_out():
+    """A confounder in W (always included) is controlled for without being selected."""
+    errs = []
+    for _ in range(30):
+        X = rng.standard_normal((150, 60))
+        w = rng.standard_normal(150)
+        d = w + 0.5 * X[:, 0] + rng.standard_normal(150)
+        y = 0.5 * d + 2.0 * w + 0.5 * X[:, 0] + rng.standard_normal(150)
+        out = double_selection(y, d, X, W=w)
+        errs.append(out["alpha"] - 0.5)
+        assert 0 in out["selected"]
+    assert abs(np.mean(errs)) < 0.05
+
+
+def test_dml_recovers_alpha_with_nonlinear_confounding():
+    n = 400
+    X = rng.uniform(-2, 2, (n, 5))
+    d = np.sin(X[:, 0]) + X[:, 1] ** 2 + rng.standard_normal(n)
+    y = 0.5 * d + np.cos(X[:, 0]) + X[:, 1] ** 2 + rng.standard_normal(n)
+    rf = dml_plr(y, d, X, forest_learner(), repeats=3)
+    assert abs(rf["alpha"] - 0.5) < 3 * rf["se"] and rf["se"] < 0.1
+    la = dml_plr(y, d, np.column_stack([X, X**2]), lasso_learner(), repeats=3)
+    assert abs(la["alpha"] - 0.5) < 3 * la["se"]
 
 
 PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"

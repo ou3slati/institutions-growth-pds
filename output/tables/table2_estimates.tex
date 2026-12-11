@@ -1,0 +1,20 @@
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrcr@{\hspace{1.5em}}rrcr}
+\toprule
+ & \multicolumn{4}{c}{A. Predetermined ($p = 52$)} & \multicolumn{4}{c}{B. All candidates ($p = 127$)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Estimator & $\hat\alpha$ & SE & 95\% CI & $k$ & $\hat\alpha$ & SE & 95\% CI & $k$ \\
+\midrule
+Initial income only & 0.224 & (0.258) & [-0.28, 0.73] & 0 & 0.224 & (0.258) & [-0.28, 0.73] & 0 \\
+Hand-picked controls & 0.118 & (0.252) & [-0.38, 0.61] & 5 & 0.086 & (0.280) & [-0.46, 0.64] & 10 \\
+Post-single-selection & 0.061 & (0.223) & [-0.38, 0.50] & 1 & 0.212 & (0.223) & [-0.23, 0.65] & 1 \\
+Post-double-selection & 0.054 & (0.277) & [-0.49, 0.60] & 4 & 0.054 & (0.277) & [-0.49, 0.60] & 4 \\
+DML, Lasso & 0.150 & (0.239) & [-0.32, 0.62] &  & 0.188 & (0.261) & [-0.32, 0.70] &  \\
+DML, random forest & 0.006 & (0.212) & [-0.41, 0.42] &  & -0.063 & (0.228) & [-0.51, 0.38] &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} $n = 59$. Outcome: average annual growth of real GDP per capita, 1995--2019 (percentage points). $\hat\alpha$: effect of a one-point increase in protection against expropriation risk (0--10 scale; sample SD 1.47). Log GDP per capita in 1995 is included in every specification. $k$: controls in the final regression besides initial income. OLS-based rows use HC3 standard errors; Lasso penalty $\lambda = 2c\sqrt{n}\,\Phi^{-1}(1-\gamma/2p)$, $c = 1.1$, $\gamma = 0.05$. DML: 5-fold cross-fitting, median over 50 splits; the Lasso learner (rigorous Lasso, then OLS on the selected set) uses the expanded candidate set, the random forest the raw controls.
+\end{tablenotes}
+\end{threeparttable}

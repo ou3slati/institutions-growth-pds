@@ -1,0 +1,21 @@
+\begin{threeparttable}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Design & Estimator & Bias & SD & RMSE & Coverage & Mean $k$ \\
+\midrule
+Calibrated & Initial income only & 0.125 & 0.239 & 0.270 & 0.908 & 0.0 \\
+ & Post-single-selection & 0.098 & 0.251 & 0.270 & 0.890 & 1.5 \\
+ & Post-double-selection & 0.016 & 0.255 & 0.256 & 0.957 & 3.1 \\
+ & Oracle & -0.002 & 0.257 & 0.257 & 0.946 & 4.0 \\
+\addlinespace
+Stronger confounding & Initial income only & 0.339 & 0.270 & 0.433 & 0.779 & 0.0 \\
+ & Post-single-selection & 0.240 & 0.319 & 0.399 & 0.802 & 1.4 \\
+ & Post-double-selection & 0.049 & 0.275 & 0.279 & 0.948 & 3.0 \\
+ & Oracle & -0.005 & 0.261 & 0.261 & 0.945 & 4.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} 1000 replications, true $\alpha_0 = 0$, $n = 59$, $p = 127$. Observed controls and initial income held fixed; treatment and outcome regenerated from equations fit on the controls selected in Table 3, with wild-bootstrap errors. Stronger confounding multiplies the outcome coefficients on the treatment-equation controls by 3. Coverage: share of nominal 95\% CIs (HC3) containing $\alpha_0$. Oracle: OLS on the true control set.
+\end{tablenotes}
+\end{threeparttable}
