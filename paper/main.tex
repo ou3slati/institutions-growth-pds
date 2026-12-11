@@ -25,7 +25,15 @@
 \maketitle
 
 \begin{abstract}
-\noindent [Written last, after results. Three sentences: question, method, finding.]
+\noindent Cross-country growth regressions choose controls from many candidates and then report
+standard errors as if the specification were fixed. I estimate the association between protection
+against expropriation risk and growth of GDP per capita over 1995--2019 for 59 former colonies,
+selecting among 127 candidate controls by post-double-selection and double/debiased machine
+learning, and compare these with OLS and post-single-selection. No estimator finds an association
+conditional on 1995 income (post-double-selection: 0.054 percentage points per point, 95 percent
+interval $[-0.49, 0.60]$), but single selection omits the controls that predict institutions, and
+in a Monte Carlo calibrated to the data its intervals cover the truth in only 80 to 89 percent of
+replications, against 95 to 96 percent for double selection.
 \end{abstract}
 
 \input{sections/01_introduction}
@@ -34,7 +42,6 @@
 \input{sections/04_results}
 \input{sections/05_conclusion}
 
-\nocite{*} % remove once every reference is cited in the text
 \bibliographystyle{plainnat}
 \bibliography{references}
 

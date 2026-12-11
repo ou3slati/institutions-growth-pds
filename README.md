@@ -104,4 +104,4 @@ versions (e.g. -0.063 vs -0.064); all other numbers are exactly reproducible.
 | Estimator library + tests | done (ported, tested) |
 | Data merge, controls, Table 1 | done |
 | Estimation, sensitivity, Monte Carlo | done |
-| Paper | skeleton |
+| Paper | full draft (all sections, abstract) |

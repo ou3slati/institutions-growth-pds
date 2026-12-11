@@ -1,13 +1,46 @@
 \section{Introduction}\label{sec:intro}
 
-% Drafted last (Phase 6). Plan:
-% P1  Problem: growth regressions choose controls from dozens of candidates, then report
-%     standard errors as if the specification were fixed in advance.
-% P2  Literature as a progression: Levine & Renelt (1992), Sala-i-Martin (1997) -> fragility;
-%     Fernandez, Ley & Steel (2001) -> BMA; Leeb & Potscher (2005) -> post-selection inference
-%     invalid; BCH (2014) and Chernozhukov et al. (2018) -> valid procedures.
-% P3  Contribution in ONE sentence; the method is BCH's, the contribution is the application.
-% P4  Preview of results with numbers from Table 2.
-% P5  Roadmap (one sentence).
+Cross-country growth regressions choose their controls from dozens of plausible candidates:
+geography, colonial history, ethnic composition, initial human capital, investment and policy.
+Theory rarely says which belong in the model, so researchers try specifications and report
+those that seem reasonable. They then report standard errors as if the specification had been
+fixed before seeing the data. When the controls are chosen with the same data used for
+inference, those standard errors are generally wrong.
 
-[Draft pending.]
+The growth literature has known this for three decades. \citet{levine1992sensitivity} showed that
+few growth correlates survive changes in the conditioning set. \citet{salaimartin1997} ran
+millions of specifications and reported how often each variable was significant.
+\citet{fernandez2001model} replaced specification search with Bayesian model averaging. On the
+statistical side, \citet{leeb2005model} showed that inference after data-driven model selection
+is invalid in general: the sampling distribution of the post-selection estimator is not normal,
+even asymptotically. \citet{belloni2014inference} proposed a solution for a single coefficient of
+interest: select controls that predict either the outcome or the treatment, then estimate by OLS on
+the union. This post-double-selection estimator yields confidence intervals that are uniformly
+valid over approximately sparse models. \citet{chernozhukov2018double} generalized the idea to any
+machine-learning estimator of the nuisance functions through Neyman-orthogonal moments and
+cross-fitting, and \citet{belloni2014highdim} applied double selection to the
+instrumental-variables estimates of \citet{acemoglu2001colonial}.
+
+I apply these procedures to a single growth question: is protection against expropriation risk,
+the institutions measure of \citet{acemoglu2001colonial}, associated with subsequent growth among
+their former colonies? The methods are those of \citet{belloni2014inference} and
+\citet{chernozhukov2018double}. The contribution is to measure, in one growth application, how
+much the estimate, its standard error and the substantive conclusion depend on how the controls
+are chosen. I compare OLS with hand-picked controls, post-single-selection, post-double-selection
+and double/debiased ML with Lasso and random-forest learners. The candidate set has 127 controls
+for 59 countries.
+
+Three results stand out. First, no estimator finds an association between expropriation risk in
+1985--95 and growth over 1995--2019 conditional on 1995 income: post-double-selection gives 0.054
+percentage points of annual growth per point of protection, with a 95 percent interval of
+$[-0.49, 0.60]$. Second, the choice of controls still matters. Post-single-selection misses the
+two controls that predict the treatment, Latin America and Spanish colonization, and its estimate
+moves from 0.06 to 0.21 when only the candidate set changes. In a Monte Carlo calibrated to these
+data, its 95 percent intervals cover the truth in 80 to 89 percent of replications, against 95 to
+96 percent for post-double-selection. Third, the settler-mortality instrument has no first stage
+once 1995 income is controlled for, so the estimates are conditional associations, not causal
+effects.
+
+Section~\ref{sec:data} describes the data, Section~\ref{sec:models} the model and estimators,
+Section~\ref{sec:results} the results, and Section~\ref{sec:conclusion} concludes and discusses
+limitations.
